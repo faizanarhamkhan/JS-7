@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Easiest Shadow</title>
+    <style>
+        .box { width: 150px; height: 150px; background: orange; margin: 50px; }
+    </style>
+</head>
+<body>
+
+<h2>Simple Shadow Maker</h2>
+
+<input type="range" id="myslider" min="0" max="50" value="10">
+
+<div class="box" id="mybox"></div>
+
+<p id="code">box-shadow: 10px 10px 10px gray;</p>
+
+<script>
+let slider = document.getElementById('myslider');
+let box = document.getElementById('mybox');
+let code = document.getElementById('code');
+
+slider.onchange = function() {
+
+    let num = slider.value;
+    
+
+    let shadow = num + "px " + num + "px 15px gray";
+    
+
+    box.style.boxShadow = shadow;
+    
+
+    code.innerHTML = "box-shadow: " + shadow + ";";
+};
+
+box.style.boxShadow = "10px 10px 15px gray";
+</script>
+
+</body>
+</html>
